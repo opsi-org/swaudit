@@ -6,13 +6,11 @@ depends = []
 type = "LocalbootProduct"
 id = "swaudit"
 name = "Client Software inventory for Windows, Linux and macOS"
-description = """
-Creates a software inventory: collects the software installed on a client and sends it to the OPSI server.
+description = """Creates a software inventory: collects the software installed on a client and sends it to the OPSI server.
 Windows: registry uninstall entries (32 and 64 bit), Appx/MSIX packages and hotfixes (via PowerShell).
 Linux: packages from the package manager (dpkg, zypper or yum).
 macOS: packages (pkgutil), applications (system_profiler) and Homebrew formulae.
 """
-advice = ""
 version = "4.3.3.0"
 priority = -90
 licenseRequired = false
