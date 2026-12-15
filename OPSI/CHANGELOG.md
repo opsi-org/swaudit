@@ -1,5 +1,11 @@
 # Changelog swaudit
 
+## [4.3.3.0-1] - 2026-12-15
+
+### Changed
+
+- Add product icon (Jan Schneider <j.schneider@uib.de>)
+
 ## [4.3.2.4-1] - 2026-10-23
 
 ### Changed

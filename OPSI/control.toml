@@ -5,10 +5,15 @@ depends = []
 [Product]
 type = "LocalbootProduct"
 id = "swaudit"
-name = "Client Software inventory (Windows / Linux / macos)"
-description = """Windows: uninstall information from registry / powershell; Linux: from package system"""
-advice = """opsi-script >= 4.12.4.35 needed"""
-version = "4.3.2.4"
+name = "Client Software inventory for Windows, Linux and macOS"
+description = """
+Creates a software inventory: collects the software installed on a client and sends it to the OPSI server.
+Windows: registry uninstall entries (32 and 64 bit), Appx/MSIX packages and hotfixes (via PowerShell).
+Linux: packages from the package manager (dpkg, zypper or yum).
+macOS: packages (pkgutil), applications (system_profiler) and Homebrew formulae.
+"""
+advice = ""
+version = "4.3.3.0"
 priority = -90
 licenseRequired = false
 productClasses = []
@@ -19,7 +24,7 @@ windowsSoftwareIds = []
 [[ProductProperty]]
 type = "UnicodeProductProperty"
 name = "usefilebuffer"
-description = """Save results to file and reread it"""
+description = """Save the audit results to a file and read them back before sending them to the OPSI server."""
 default = ["off"]
 values = [
     "off",
@@ -31,7 +36,7 @@ editable = false
 [[ProductProperty]]
 type = "UnicodeProductProperty"
 name = "windowmode"
-description = """Mode of the opsi-script window"""
+description = """Window mode of the OPSI script window during the audit."""
 default = ["maximized"]
 values = [
     "maximized",
@@ -44,7 +49,7 @@ editable = false
 [[ProductProperty]]
 type = "UnicodeProductProperty"
 name = "readfromfile"
-description = """ONLY DEBUG - do not use if you are not sure what you doing! (Do not make a audit but read values from c:\\opsi.org\\tmp and send them)"""
+description = """FOR DEBUGGING ONLY - Skip the audit and send the results of a previous run, read from c:\\opsi.org\\tmp, to the OPSI server."""
 default = ["off"]
 values = [
     "off",
@@ -56,7 +61,7 @@ editable = false
 [[ProductProperty]]
 type = "UnicodeProductProperty"
 name = "maxloglevel"
-description = """Reduce log file size by setting lower max log level"""
+description = """Maximum log level used during the audit. A lower value results in a smaller log file."""
 default = ["5"]
 values = [
     "3",
@@ -72,13 +77,13 @@ editable = false
 [[ProductProperty]]
 type = "BoolProductProperty"
 name = "debug_send"
-description = """ONLY DEBUG - Send data using one serviceall per object"""
+description = """FOR DEBUGGING ONLY - Send the results to the OPSI server with a separate service call for each object."""
 default = [false]
 
 [[ProductProperty]]
 type = "UnicodeProductProperty"
 name = "win10subversion"
-description = """Windows 10 OS Build (https://docs.microsoft.com/en-us/windows/windows-10/release-information)  on Win10, Win 2016, Win2019 or begin of HKLM\\Software\\Microsoft\\Windows NT\\CurrentVersion] ProductId" for example 00330-71317"""
+description = """Determines the build part of the Windows version. win10osbuild: OS build number in the form CurrentBuild.UBR (Windows 10 and later, see https://learn.microsoft.com/en-us/windows/release-health/). hklmproductid: ProductId from HKLM\\Software\\Microsoft\\Windows NT\\CurrentVersion, for example 00330-71317."""
 default = ["win10osbuild"]
 values = [
     "hklmproductid",
