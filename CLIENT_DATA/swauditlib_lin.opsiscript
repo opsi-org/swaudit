@@ -135,15 +135,18 @@ Endfunc
 
 DefFunc get_linux_products_flatpak($currentKey$ : string) : void
 	set $resultlist$ = splitString($currentKey$, "	")
-	if count($resultlist$) INT>= "3"
+	if count($resultlist$) INT>= "4"
 		init_vars()
 		set $displayName$ = takeString(0,$resultlist$)
-		set $winSoftwareId$ = $displayName$
-		set $subversion$ = $subversion$ + "Flatpak:" + takeString(2,$resultlist$)
-		if count($resultlist$) INT> "3"
-			set $displayVersion$ = takeString(3,$resultlist$)
+		set $winSoftwareId$ = takeString(1,$resultlist$)
+		if $displayName$ = ""
+			set $displayName$ = $winSoftwareId$
 		endif
-		Switch takeString(1,$resultlist$)
+		set $subversion$ = $subversion$ + "Flatpak:" + takeString(3,$resultlist$)
+		if count($resultlist$) INT> "4"
+			set $displayVersion$ = takeString(4,$resultlist$)
+		endif
+		Switch takeString(2,$resultlist$)
 			Case "i386"
 				set $architecture$ = "x86"
 			EndCase
