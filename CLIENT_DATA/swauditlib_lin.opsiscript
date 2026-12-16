@@ -134,8 +134,10 @@ DefFunc get_linux_products_redhat($currentKey$ : string) : void
 Endfunc
 
 DefFunc get_linux_products_flatpak($currentKey$ : string) : void
+	DefVar $listcount$
 	set $resultlist$ = splitString($currentKey$, "	")
-	if count($resultlist$) INT>= "4"
+	set $listcount$ = count($resultlist$)
+	if $listcount$ INT>= "4"
 		init_vars()
 		set $displayName$ = takeString(0,$resultlist$)
 		set $winSoftwareId$ = takeString(1,$resultlist$)
@@ -143,7 +145,7 @@ DefFunc get_linux_products_flatpak($currentKey$ : string) : void
 			set $displayName$ = $winSoftwareId$
 		endif
 		set $subversion$ = $subversion$ + "Flatpak:" + takeString(3,$resultlist$)
-		if count($resultlist$) INT> "4"
+		if $listcount$ INT> "4"
 			set $displayVersion$ = takeString(4,$resultlist$)
 		endif
 		Switch takeString(2,$resultlist$)
