@@ -409,7 +409,7 @@ yum list installed
 
 [shellInAnIcon_flatpak]
 if command -v flatpak >/dev/null 2>&1; then
-	flatpak list --system --columns=name,application,arch,branch,version
+	LC_ALL=C flatpak list --system --columns=name,application,arch,branch,version
 fi
 
 [ShellScript_macos_system_profiler]
